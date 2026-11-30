@@ -24,7 +24,7 @@ USE `db_test_7b`;
 DROP TABLE IF EXISTS `tb_buyer_orders`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `tb_buyer_orders` (
+CREATE TABLE `tb_buyer_orders` 
   `ID` int unsigned NOT NULL AUTO_INCREMENT,
   `seller_ID` int NOT NULL,
   `subtotal` decimal(12,2) NOT NULL DEFAULT '0.00',
