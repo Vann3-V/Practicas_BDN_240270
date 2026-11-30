@@ -1,153 +1,263 @@
-/* ==============================================================================
-   PRACTICA 02 - CREACION DE USUARIOS REMOTOS, ROLES Y PRIVILEGIOS
-   Base de datos: db_test_7b
-   Ejecutar con el usuario root DESPUES de database_structure.sql
-   ============================================================================== */
-
 SET NAMES utf8mb4;
+USE db_test_7b;
 
 /* ==============================================================================
-   1. ELIMINACION PREVIA DE USUARIOS Y ROLES (el script se puede volver a ejecutar)
+   0. VALIDACION DE CREDENCIALES (antes de borrar nada)
+      Si falta alguna contrasena el script se detiene aqui y no elimina cuentas.
    ============================================================================== */
-
-DROP USER IF EXISTS 'marco.ramirez'@'%';
-DROP USER IF EXISTS 'vanessa.vergara'@'%';
-DROP USER IF EXISTS 'mario.banda'@'%';
-DROP USER IF EXISTS 'alfonso.garcia'@'%';
-DROP USER IF EXISTS 'pablo.martinez'@'%';
-DROP USER IF EXISTS 'harold.peralta'@'%';
-
-DROP ROLE IF EXISTS 'superadmin';
-DROP ROLE IF EXISTS 'admin';
-DROP ROLE IF EXISTS 'seller';
-DROP ROLE IF EXISTS 'buyer';
-DROP ROLE IF EXISTS 'support';
-DROP ROLE IF EXISTS 'common_user';
-DROP ROLE IF EXISTS 'user_not_registered';
-/* nombres anteriores (con typo) por si quedaron de la primera version */
-DROP ROLE IF EXISTS 'common';
-DROP ROLE IF EXISTS 'user_not_registred';
-
-
-/* ==============================================================================
-   2. CREACION DE USUARIOS REMOTOS
-   ============================================================================== */
-
-CREATE USER 'marco.ramirez'@'%'   IDENTIFIED BY 'qwerty123';   -- Prof. Marco
-CREATE USER 'vanessa.vergara'@'%' IDENTIFIED BY '240270';      -- Superadministradora
-CREATE USER 'mario.banda'@'%'     IDENTIFIED BY '240597';
-CREATE USER 'alfonso.garcia'@'%'  IDENTIFIED BY '240904';
-CREATE USER 'pablo.martinez'@'%'  IDENTIFIED BY '240701';
-CREATE USER 'harold.peralta'@'%'  IDENTIFIED BY '240497';
+DROP PROCEDURE IF EXISTS sp_tmp_check_credentials;
+DELIMITER $$
+CREATE PROCEDURE sp_tmp_check_credentials()
+BEGIN
+    IF COALESCE(@pwd_marco,   'CAMBIAR') IN ('', 'CAMBIAR')
+    OR COALESCE(@pwd_vanessa, 'CAMBIAR') IN ('', 'CAMBIAR')
+    OR COALESCE(@pwd_mario,   'CAMBIAR') IN ('', 'CAMBIAR')
+    OR COALESCE(@pwd_alfonso, 'CAMBIAR') IN ('', 'CAMBIAR')
+    OR COALESCE(@pwd_pablo,   'CAMBIAR') IN ('', 'CAMBIAR')
+    OR COALESCE(@pwd_harold,  'CAMBIAR') IN ('', 'CAMBIAR')
+    OR COALESCE(@pwd_buyer,   'CAMBIAR') IN ('', 'CAMBIAR')
+    OR COALESCE(@pwd_common,  'CAMBIAR') IN ('', 'CAMBIAR')
+    OR COALESCE(@pwd_guest,   'CAMBIAR') IN ('', 'CAMBIAR') THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Faltan contrasenas: ejecuta antes 00_credenciales.local.sql en esta misma conexion';
+    END IF;
+END$$
+DELIMITER ;
+CALL sp_tmp_check_credentials();
+DROP PROCEDURE sp_tmp_check_credentials;
 
 
 /* ==============================================================================
-   3. CREACION DE ROLES PARA EL SISTEMA E-COMMERCE
+   1. ELIMINACION PREVIA (el script se puede volver a ejecutar)
    ============================================================================== */
+DROP USER IF EXISTS 'marco.ramirez'@'%',  'vanessa.vergara'@'%', 'mario.banda'@'%',
+                    'alfonso.garcia'@'%', 'pablo.martinez'@'%',  'harold.peralta'@'%',
+                    'buyer.demo'@'%',     'common.demo'@'%',     'guest.demo'@'%';
 
-CREATE ROLE 'superadmin';
-CREATE ROLE 'admin';
-CREATE ROLE 'seller';
-CREATE ROLE 'buyer';
-CREATE ROLE 'support';
-CREATE ROLE 'common_user';
-CREATE ROLE 'user_not_registered';
+DROP ROLE IF EXISTS 'superadmin', 'admin', 'support', 'seller', 'buyer',
+                    'common_user', 'user_not_registered',
+                    'common', 'user_not_registred';   -- nombres viejos con typo
 
 
 /* ==============================================================================
-   4. ASIGNACION DE PRIVILEGIOS DIRECTOS A USUARIOS
+   2. CREACION DE USUARIOS REMOTOS (contrasena tomada de variables)
    ============================================================================== */
+DROP PROCEDURE IF EXISTS sp_tmp_create_account;
+DELIMITER $$
+CREATE PROCEDURE sp_tmp_create_account(IN p_user VARCHAR(80), IN p_pwd VARCHAR(100))
+BEGIN
+    IF p_pwd IS NULL OR p_pwd = '' OR p_pwd = 'CAMBIAR' THEN
+        SET @msg = CONCAT('Falta la contrasena de ', p_user,
+                          ': ejecuta antes 00_credenciales.local.sql');
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = @msg;
+    END IF;
+    SET @sql = CONCAT('CREATE USER ', QUOTE(p_user), '@''%'' IDENTIFIED BY ', QUOTE(p_pwd));
+    PREPARE stmt FROM @sql;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+END$$
+DELIMITER ;
 
-/*
-IMPORTANTE:
-Este privilegio solamente debe asignarse al usuario administrador.
-Vanessa: superadministradora del servidor (puede crear usuarios y dar permisos).
-*/
-GRANT ALL PRIVILEGES ON *.* TO 'vanessa.vergara'@'%' WITH GRANT OPTION;
+CALL sp_tmp_create_account('marco.ramirez',   @pwd_marco);
+CALL sp_tmp_create_account('vanessa.vergara', @pwd_vanessa);
+CALL sp_tmp_create_account('mario.banda',     @pwd_mario);
+CALL sp_tmp_create_account('alfonso.garcia',  @pwd_alfonso);
+CALL sp_tmp_create_account('pablo.martinez',  @pwd_pablo);
+CALL sp_tmp_create_account('harold.peralta',  @pwd_harold);
+CALL sp_tmp_create_account('buyer.demo',      @pwd_buyer);
+CALL sp_tmp_create_account('common.demo',     @pwd_common);
+CALL sp_tmp_create_account('guest.demo',      @pwd_guest);
 
-/*
-Asignar privilegios a un usuario sin rol: no es una buena practica,
-pero es bueno saber que se puede realizar y no esta obligatoriamente
-ligado con el rol.
-*/
-GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tb_users TO 'harold.peralta'@'%';
-
-/*
-Asignar privilegios CRUD sobre toda la base db_test_7b.
-*/
-GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.* TO 'mario.banda'@'%';
-
-/*
-Asignar privilegio de manipulacion de archivos para poder cargar
-los productos desde un archivo CSV.
-*/
-GRANT FILE ON *.* TO 'pablo.martinez'@'%';
+DROP PROCEDURE sp_tmp_create_account;
 
 
 /* ==============================================================================
-   5. ASIGNACION DE PRIVILEGIOS A LOS ROLES
+   3. CREACION DE ROLES
    ============================================================================== */
+CREATE ROLE 'superadmin', 'admin', 'support', 'seller', 'buyer',
+            'common_user', 'user_not_registered';
 
-/* SUPERADMIN */
-GRANT ALL PRIVILEGES ON *.* TO 'superadmin';
 
-/* ADMIN */
+
+
+/* ---------- SUPERADMIN: todo el servidor, puede crear usuarios y dar permisos */
+GRANT ALL PRIVILEGES ON *.* TO 'superadmin' WITH GRANT OPTION;
+
+/* ---------- ADMIN: todo dentro de la base del e-commerce ---------- */
 GRANT ALL PRIVILEGES ON db_test_7b.* TO 'admin';
 
-/* SUPPORT */
-GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_users TO 'support';
-GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_products TO 'support';
-GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_categories TO 'support';
+/* ---------- SUPPORT: consulta todo, corrige datos, atiende cancelaciones,
+              devoluciones y reembolsos. Nunca borra. ---------- */
+GRANT SELECT, UPDATE         ON db_test_7b.tb_users                     TO 'support';
+GRANT SELECT, UPDATE         ON db_test_7b.tb_people                    TO 'support';
+GRANT SELECT, UPDATE         ON db_test_7b.tb_user_addresses            TO 'support';
+GRANT SELECT, UPDATE         ON db_test_7b.tbd_address_components       TO 'support';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_categories                TO 'support';
+GRANT SELECT, UPDATE         ON db_test_7b.tb_products                  TO 'support';
+GRANT SELECT, UPDATE         ON db_test_7b.tbd_products_categories      TO 'support';
+GRANT SELECT, UPDATE         ON db_test_7b.tbd_products_users_providers TO 'support';
+GRANT SELECT                 ON db_test_7b.tb_carts                     TO 'support';
+GRANT SELECT                 ON db_test_7b.tbd_carts_items              TO 'support';
+GRANT SELECT                 ON db_test_7b.tbd_users_wishlist_products  TO 'support';
+GRANT SELECT                 ON db_test_7b.tbc_payment_methods_types    TO 'support';
+GRANT SELECT                 ON db_test_7b.tb_payment_methods           TO 'support';
+GRANT SELECT                 ON db_test_7b.tbd_user_payment_methods     TO 'support';
+GRANT SELECT, UPDATE         ON db_test_7b.tb_buyer_orders              TO 'support';
+GRANT SELECT                 ON db_test_7b.tbd_order_items              TO 'support';
+GRANT SELECT                 ON db_test_7b.tb_payments                  TO 'support';
+GRANT SELECT                 ON db_test_7b.tb_payment_transaction       TO 'support';
+GRANT SELECT, UPDATE         ON db_test_7b.tb_shipments                 TO 'support';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_order_cancellations       TO 'support';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tbd_cancellation_items       TO 'support';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_returns                   TO 'support';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tbd_return_items             TO 'support';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_refunds                   TO 'support';
+-- support puede revisar la bitacora y todas las vistas de trazabilidad
+GRANT SELECT ON db_test_7b.tb_logs TO 'support';
+GRANT SELECT ON db_test_7b.vw_products_by_category                  TO 'support';
+GRANT SELECT ON db_test_7b.vw_trazabilidad_usuarios                 TO 'support';
+GRANT SELECT ON db_test_7b.vw_trazabilidad_people                   TO 'support';
+GRANT SELECT ON db_test_7b.vw_trazabilidad_productos                TO 'support';
+GRANT SELECT ON db_test_7b.vw_trazabilidad_productos_categorias     TO 'support';
+GRANT SELECT ON db_test_7b.vw_trazabilidad_products_users_providers TO 'support';
+-- support puede dar de alta clientes con el procedimiento de clase
+GRANT EXECUTE ON PROCEDURE db_test_7b.sp_register_new_user TO 'support';
 
-/* SELLER */
-GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_products TO 'seller';
+/* ---------- SELLER: publica y mantiene su catalogo, atiende sus pedidos ---------- */
+GRANT SELECT                 ON db_test_7b.tb_categories                TO 'seller';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_products                  TO 'seller';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tbd_products_categories      TO 'seller';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tbd_products_users_providers TO 'seller';
+GRANT SELECT, UPDATE         ON db_test_7b.tb_buyer_orders              TO 'seller';
+GRANT SELECT                 ON db_test_7b.tbd_order_items              TO 'seller';
+GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_shipments                 TO 'seller';
+GRANT SELECT, UPDATE         ON db_test_7b.tb_order_cancellations       TO 'seller';
+GRANT SELECT                 ON db_test_7b.tbd_cancellation_items       TO 'seller';
+GRANT SELECT, UPDATE         ON db_test_7b.tb_returns                   TO 'seller';
+GRANT SELECT                 ON db_test_7b.tbd_return_items             TO 'seller';
+GRANT SELECT                 ON db_test_7b.tb_refunds                   TO 'seller';
+GRANT SELECT  ON db_test_7b.vw_products_by_category                     TO 'seller';
+GRANT SELECT  ON db_test_7b.vw_trazabilidad_productos                   TO 'seller';
+GRANT EXECUTE ON PROCEDURE db_test_7b.sp_populate_products              TO 'seller';
+GRANT EXECUTE ON PROCEDURE db_test_7b.sp_soft_delete_product            TO 'seller';
+GRANT EXECUTE ON PROCEDURE db_test_7b.sp_restore_product                TO 'seller';
+GRANT EXECUTE ON PROCEDURE db_test_7b.sp_registrar_producto_categoria   TO 'seller';
+
+/* ---------- BUYER: cliente que compra ---------- */
+GRANT SELECT, UPDATE                 ON db_test_7b.tb_users                     TO 'buyer';
+GRANT SELECT, INSERT, UPDATE         ON db_test_7b.tb_people                    TO 'buyer';
+GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tb_user_addresses            TO 'buyer';
+GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tbd_address_components       TO 'buyer';
+GRANT SELECT                         ON db_test_7b.tb_categories                TO 'buyer';
+GRANT SELECT                         ON db_test_7b.tb_products                  TO 'buyer';
+GRANT SELECT                         ON db_test_7b.tbd_products_categories      TO 'buyer';
+GRANT SELECT                         ON db_test_7b.tbd_products_users_providers TO 'buyer';
+GRANT SELECT, INSERT, UPDATE         ON db_test_7b.tb_carts                     TO 'buyer';
+GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tbd_carts_items              TO 'buyer';
+GRANT SELECT, INSERT, DELETE         ON db_test_7b.tbd_users_wishlist_products  TO 'buyer';
+GRANT SELECT                         ON db_test_7b.tbc_payment_methods_types    TO 'buyer';
+GRANT SELECT                         ON db_test_7b.tb_payment_methods           TO 'buyer';
+GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tbd_user_payment_methods     TO 'buyer';
+GRANT SELECT, INSERT                 ON db_test_7b.tb_buyer_orders              TO 'buyer';
+GRANT SELECT, INSERT                 ON db_test_7b.tbd_order_items              TO 'buyer';
+GRANT SELECT, INSERT                 ON db_test_7b.tb_payments                  TO 'buyer';
+GRANT SELECT                         ON db_test_7b.tb_payment_transaction       TO 'buyer';
+GRANT SELECT                         ON db_test_7b.tb_shipments                 TO 'buyer';
+GRANT SELECT, INSERT                 ON db_test_7b.tb_order_cancellations       TO 'buyer';
+GRANT SELECT, INSERT                 ON db_test_7b.tbd_cancellation_items       TO 'buyer';
+GRANT SELECT, INSERT                 ON db_test_7b.tb_returns                   TO 'buyer';
+GRANT SELECT, INSERT                 ON db_test_7b.tbd_return_items             TO 'buyer';
+GRANT SELECT                         ON db_test_7b.tb_refunds                   TO 'buyer';
+GRANT SELECT ON db_test_7b.vw_products_by_category TO 'buyer';
+
+/* ---------- COMMON_USER: registrado, navega, arma carrito y wishlist,
+              todavia no compra ---------- */
+GRANT SELECT, UPDATE                 ON db_test_7b.tb_users                     TO 'common_user';
+GRANT SELECT, INSERT, UPDATE         ON db_test_7b.tb_people                    TO 'common_user';
+GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tb_user_addresses            TO 'common_user';
+GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tbd_address_components       TO 'common_user';
+GRANT SELECT                         ON db_test_7b.tb_categories                TO 'common_user';
+GRANT SELECT                         ON db_test_7b.tb_products                  TO 'common_user';
+GRANT SELECT                         ON db_test_7b.tbd_products_categories      TO 'common_user';
+GRANT SELECT                         ON db_test_7b.tbd_products_users_providers TO 'common_user';
+GRANT SELECT, INSERT, UPDATE         ON db_test_7b.tb_carts                     TO 'common_user';
+GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tbd_carts_items              TO 'common_user';
+GRANT SELECT, INSERT, DELETE         ON db_test_7b.tbd_users_wishlist_products  TO 'common_user';
+GRANT SELECT                         ON db_test_7b.tbc_payment_methods_types    TO 'common_user';
+GRANT SELECT                         ON db_test_7b.tb_payment_methods           TO 'common_user';
+GRANT SELECT ON db_test_7b.vw_products_by_category TO 'common_user';
+
+/* ---------- USER_NOT_REGISTERED: visitante; solo ve el catalogo y puede
+              registrarse ---------- */
+GRANT SELECT ON db_test_7b.tb_categories                TO 'user_not_registered';
+GRANT SELECT ON db_test_7b.tb_products                  TO 'user_not_registered';
+GRANT SELECT ON db_test_7b.tbd_products_categories      TO 'user_not_registered';
+GRANT SELECT ON db_test_7b.tbd_products_users_providers TO 'user_not_registered';
+GRANT INSERT ON db_test_7b.tb_users                     TO 'user_not_registered';
+GRANT INSERT ON db_test_7b.tb_people                    TO 'user_not_registered';
+GRANT SELECT ON db_test_7b.vw_products_by_category      TO 'user_not_registered';
+-- el visitante se registra con el procedimiento de clase (valida datos y roles)
+GRANT EXECUTE ON PROCEDURE db_test_7b.sp_register_new_user TO 'user_not_registered';
 
 
 /* ==============================================================================
-   6. ASIGNACION DE ROLES A USUARIOS
+   5. ASIGNACION DE ROLES A LAS CUENTAS
    ============================================================================== */
-
--- Este debe ser el Prof. Marco
-GRANT 'admin'      TO 'marco.ramirez'@'%';
-
--- Este eres tu
-GRANT 'superadmin' TO 'vanessa.vergara'@'%';
-
--- IZQUIERDA
-GRANT 'support'    TO 'mario.banda'@'%';
-
--- DERECHA
-GRANT 'seller'     TO 'alfonso.garcia'@'%';
-GRANT 'seller'     TO 'pablo.martinez'@'%';
-GRANT 'seller'     TO 'harold.peralta'@'%';
+GRANT 'superadmin'          TO 'vanessa.vergara'@'%';
+GRANT 'admin'               TO 'marco.ramirez'@'%';     -- Prof. Marco
+GRANT 'support'             TO 'mario.banda'@'%';
+GRANT 'seller'              TO 'alfonso.garcia'@'%';    -- seller1 (5,000 productos)
+GRANT 'seller'              TO 'pablo.martinez'@'%';    -- seller2 (2,000 productos)
+GRANT 'seller'              TO 'harold.peralta'@'%';
+GRANT 'buyer'               TO 'buyer.demo'@'%';
+GRANT 'common_user'         TO 'common.demo'@'%';
+GRANT 'user_not_registered' TO 'guest.demo'@'%';
 
 
 /* ==============================================================================
-   7. ESTABLECER ROLES PREDETERMINADOS
+   6. ROLES PREDETERMINADOS (se activan solos al iniciar sesion)
    ============================================================================== */
-
-/*
-Esto permite que el rol se active automaticamente cuando
-el usuario inicia sesion.
-*/
-SET DEFAULT ROLE 'admin'      TO 'marco.ramirez'@'%';
-SET DEFAULT ROLE 'superadmin' TO 'vanessa.vergara'@'%';
-SET DEFAULT ROLE 'support'    TO 'mario.banda'@'%';
-SET DEFAULT ROLE 'seller'     TO 'alfonso.garcia'@'%';
-SET DEFAULT ROLE 'seller'     TO 'pablo.martinez'@'%';
-SET DEFAULT ROLE 'seller'     TO 'harold.peralta'@'%';
+SET DEFAULT ROLE 'superadmin'          TO 'vanessa.vergara'@'%';
+SET DEFAULT ROLE 'admin'               TO 'marco.ramirez'@'%';
+SET DEFAULT ROLE 'support'             TO 'mario.banda'@'%';
+SET DEFAULT ROLE 'seller'              TO 'alfonso.garcia'@'%', 'pablo.martinez'@'%',
+                                          'harold.peralta'@'%';
+SET DEFAULT ROLE 'buyer'               TO 'buyer.demo'@'%';
+SET DEFAULT ROLE 'common_user'         TO 'common.demo'@'%';
+SET DEFAULT ROLE 'user_not_registered' TO 'guest.demo'@'%';
 
 FLUSH PRIVILEGES;
 
 
 /* ==============================================================================
-   8. VERIFICACION
+   7. VERIFICACION (como root)
    ============================================================================== */
 
-/* Mostrar usuarios remotos creados */
-SELECT user, host
+/* 7.1 Cuentas remotas */
+SELECT user, host, account_locked
 FROM mysql.user
-WHERE user IN ('marco.ramirez','vanessa.vergara','mario.banda',
-               'alfonso.garcia','pablo.martinez','harold.peralta');
+WHERE host = '%' AND user NOT IN (SELECT DISTINCT FROM_USER FROM mysql.role_edges)
+ORDER BY user;
 
-SELECT 'Los usuarios y privilegios han sido creados correctamente' AS mensaje;
+/* 7.2 Roles asignados a cada cuenta */
+SELECT TO_USER AS cuenta, FROM_USER AS rol
+FROM mysql.role_edges
+ORDER BY TO_USER;
+
+/* 7.3 Roles predeterminados */
+SELECT USER AS cuenta, DEFAULT_ROLE_USER AS rol_por_defecto
+FROM mysql.default_roles
+ORDER BY USER;
+
+/* 7.4 Privilegios por rol y tabla (deben aparecer las 24 tablas) */
+SELECT GRANTEE, TABLE_NAME,
+       GROUP_CONCAT(PRIVILEGE_TYPE ORDER BY PRIVILEGE_TYPE) AS privilegios
+FROM information_schema.TABLE_PRIVILEGES
+WHERE TABLE_SCHEMA = 'db_test_7b'
+GROUP BY GRANTEE, TABLE_NAME
+ORDER BY GRANTEE, TABLE_NAME;
+
+/* 7.5 Privilegios completos de un rol / cuenta */
+SHOW GRANTS FOR 'seller';
+SHOW GRANTS FOR 'alfonso.garcia'@'%' USING 'seller';
+SHOW GRANTS FOR 'vanessa.vergara'@'%' USING 'superadmin';
