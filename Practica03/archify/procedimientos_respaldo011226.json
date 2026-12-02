@@ -1,0 +1,4034 @@
+{
+  "source": "backups/respaldo011226_01.sql",
+  "database": "db_test_7b",
+  "server": "MySQL 8.0.42",
+  "tables": [
+    {
+      "name": "tb_buyer_orders",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "seller_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "tb_buyer_orders_ibfk_1",
+            "column": "seller_ID",
+            "references_table": "tb_users",
+            "references_column": "ID",
+            "on_delete": "CASCADE",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tb_users.ID."
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": "'0.00'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "shipping_cost",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": "'0.00'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "fulfillment_status",
+          "type": "enum('Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned')",
+          "nullable": false,
+          "default": "'Pending'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "name": "tb_buyer_orders_ibfk_1",
+          "column": "seller_ID",
+          "references_table": "tb_users",
+          "references_column": "ID",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "tb_buyer_orders_chk_1",
+          "type": "CHECK",
+          "expression": "(`subtotal` >= 0)"
+        },
+        {
+          "name": "tb_buyer_orders_chk_2",
+          "type": "CHECK",
+          "expression": "(`shipping_cost` >= 0)"
+        }
+      ]
+    },
+    {
+      "name": "tb_carts",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "tb_carts_ibfk_1",
+            "column": "user_ID",
+            "references_table": "tb_users",
+            "references_column": "ID",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tb_users.ID."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "name": "tb_carts_ibfk_1",
+          "column": "user_ID",
+          "references_table": "tb_users",
+          "references_column": "ID",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "tb_categories",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "category_id",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "sup_id_category",
+          "type": "int unsigned",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "fk_superior_category",
+            "column": "sup_id_category",
+            "references_table": "tb_categories",
+            "references_column": "category_id",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tb_categories.category_id."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "category_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_superior_category",
+          "column": "sup_id_category",
+          "references_table": "tb_categories",
+          "references_column": "category_id",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "tb_logs",
+      "kind": "log",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "table_name",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "table_operation",
+          "type": "enum('Create','Read','Update','Delete','Soft Delete')",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "db_user",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "operation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "operation_description",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "operation_status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tb_order_cancellations",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tb_payment_methods",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "name",
+          "type": "varchar(50)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "description",
+          "type": "varchar(255)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tb_payment_transaction",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "payment_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "transaction_ref",
+          "type": "varchar(255)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tb_payments",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "user_payment_method_ID",
+          "type": "bigint unsigned",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tb_people",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "id_people",
+          "type": "bigint unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "id_user",
+          "type": "int",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "fk_people_users",
+            "column": "id_user",
+            "references_table": "tb_users",
+            "references_column": "ID",
+            "on_delete": "SET NULL",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tb_users.ID."
+        },
+        {
+          "name": "courtesy_title",
+          "type": "varchar(20)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "given_names",
+          "type": "varchar(150)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "family_names",
+          "type": "varchar(150)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "gender",
+          "type": "enum('Hombre','Mujer','Prefiero no decirlo')",
+          "nullable": false,
+          "default": "'Prefiero no decirlo'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "country_code",
+          "type": "char(2)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "id_people"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_people_users",
+          "column": "id_user",
+          "references_table": "tb_users",
+          "references_column": "ID",
+          "on_delete": "SET NULL",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "tb_products",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "SKU",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "name",
+          "type": "varchar(250)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "current_price",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "default": "'0.00'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "current_stock",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": "'0'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "default": "'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "product_id"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tb_refunds",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "id_refund",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "order_id",
+            "column": "id_refund",
+            "references_table": "tbd_cancellation_items",
+            "references_column": "cancellation_ID",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "id_refund"
+      ],
+      "foreign_keys": [
+        {
+          "name": "order_id",
+          "column": "id_refund",
+          "references_table": "tbd_cancellation_items",
+          "references_column": "cancellation_ID",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "tb_returns",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tb_shipments",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "address_ID",
+          "type": "bigint unsigned",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "carrier",
+          "type": "varchar(50)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "tracking_number",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tb_user_addresses",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "fk_user_addresses_users",
+            "column": "user_ID",
+            "references_table": "tb_users",
+            "references_column": "ID",
+            "on_delete": "CASCADE",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tb_users.ID."
+        },
+        {
+          "name": "address_label",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "recipient_name",
+          "type": "varchar(150)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "recipient_phone",
+          "type": "varchar(25)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "delivery_instructions",
+          "type": "varchar(500)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "latitude",
+          "type": "decimal(10,7)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "longitude",
+          "type": "decimal(10,7)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "is_default",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "default": "'0'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_user_addresses_users",
+          "column": "user_ID",
+          "references_table": "tb_users",
+          "references_column": "ID",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "tb_users",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "email",
+          "type": "varchar(100)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "nick",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "password",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_login",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tbc_payment_methods_types",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "name",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "description",
+          "type": "varchar(255)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tbd_address_components",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "address_ID",
+          "type": "bigint unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "fk_address_components_address",
+            "column": "address_ID",
+            "references_table": "tb_user_addresses",
+            "references_column": "ID",
+            "on_delete": "CASCADE",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tb_user_addresses.ID."
+        },
+        {
+          "name": "value",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "component_type",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "address_sup_ID",
+          "type": "bigint unsigned",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "fk_address_components_sup",
+            "column": "address_sup_ID",
+            "references_table": "tbd_address_components",
+            "references_column": "ID",
+            "on_delete": "SET NULL",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tbd_address_components.ID."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_address_components_address",
+          "column": "address_ID",
+          "references_table": "tb_user_addresses",
+          "references_column": "ID",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION"
+        },
+        {
+          "name": "fk_address_components_sup",
+          "column": "address_sup_ID",
+          "references_table": "tbd_address_components",
+          "references_column": "ID",
+          "on_delete": "SET NULL",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "tbd_cancellation_items",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "cancellation_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "cancellation_ID",
+        "product_ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tbd_carts_items",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "cart_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "tbd_carts_items_ibfk_1",
+            "column": "cart_ID",
+            "references_table": "tb_carts",
+            "references_column": "ID",
+            "on_delete": "CASCADE",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "provider_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "tbd_carts_items_ibfk_2",
+            "column": "provider_ID",
+            "references_table": "tbd_products_users_providers",
+            "references_column": "user_id",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "tbd_carts_items_ibfk_3",
+            "column": "product_ID",
+            "references_table": "tbd_products_users_providers",
+            "references_column": "product_id",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": "'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "cart_ID",
+        "provider_ID",
+        "product_ID"
+      ],
+      "foreign_keys": [
+        {
+          "name": "tbd_carts_items_ibfk_1",
+          "column": "cart_ID",
+          "references_table": "tb_carts",
+          "references_column": "ID",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION"
+        },
+        {
+          "name": "tbd_carts_items_ibfk_2",
+          "column": "provider_ID",
+          "references_table": "tbd_products_users_providers",
+          "references_column": "user_id",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        },
+        {
+          "name": "tbd_carts_items_ibfk_3",
+          "column": "product_ID",
+          "references_table": "tbd_products_users_providers",
+          "references_column": "product_id",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "chk_cart_quantity",
+          "type": "CHECK",
+          "expression": "(`quantity` > 0)"
+        }
+      ]
+    },
+    {
+      "name": "tbd_order_items",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "seller_order_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "tbd_order_items_ibfk_1",
+            "column": "seller_order_ID",
+            "references_table": "tb_buyer_orders",
+            "references_column": "ID",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tb_buyer_orders.ID."
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "tbd_order_items_ibfk_2",
+            "column": "product_ID",
+            "references_table": "tbd_products_users_providers",
+            "references_column": "product_id",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tbd_products_users_providers.product_id."
+        },
+        {
+          "name": "provider_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "tbd_order_items_ibfk_3",
+            "column": "provider_ID",
+            "references_table": "tbd_products_users_providers",
+            "references_column": "user_id",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Referencia a tbd_products_users_providers.user_id."
+        },
+        {
+          "name": "product_name",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2) GENERATED ALWAYS AS ((`quantity` * `unit_price`)) STORED",
+          "nullable": true,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "name": "tbd_order_items_ibfk_1",
+          "column": "seller_order_ID",
+          "references_table": "tb_buyer_orders",
+          "references_column": "ID",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        },
+        {
+          "name": "tbd_order_items_ibfk_2",
+          "column": "product_ID",
+          "references_table": "tbd_products_users_providers",
+          "references_column": "product_id",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        },
+        {
+          "name": "tbd_order_items_ibfk_3",
+          "column": "provider_ID",
+          "references_table": "tbd_products_users_providers",
+          "references_column": "user_id",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "tbd_order_items_chk_1",
+          "type": "CHECK",
+          "expression": "(`quantity` > 0)"
+        },
+        {
+          "name": "tbd_order_items_chk_2",
+          "type": "CHECK",
+          "expression": "(`unit_price` >= 0)"
+        }
+      ]
+    },
+    {
+      "name": "tbd_products_categories",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "fk_product_category",
+            "column": "product_id",
+            "references_table": "tb_products",
+            "references_column": "product_id",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "category_id",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "fk_category_product",
+            "column": "category_id",
+            "references_table": "tb_categories",
+            "references_column": "category_id",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "product_id",
+        "category_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_category_product",
+          "column": "category_id",
+          "references_table": "tb_categories",
+          "references_column": "category_id",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        },
+        {
+          "name": "fk_product_category",
+          "column": "product_id",
+          "references_table": "tb_products",
+          "references_column": "product_id",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "tbd_products_users_providers",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "fk_provider_user",
+            "column": "user_id",
+            "references_table": "tb_users",
+            "references_column": "ID",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "product_id",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "fk_provider_product",
+            "column": "product_id",
+            "references_table": "tb_products",
+            "references_column": "product_id",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "type_ownership",
+          "type": "enum('Owner','Reseller','Distributor')",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "available_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "user_id",
+        "product_id"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_provider_product",
+          "column": "product_id",
+          "references_table": "tb_products",
+          "references_column": "product_id",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        },
+        {
+          "name": "fk_provider_user",
+          "column": "user_id",
+          "references_table": "tb_users",
+          "references_column": "ID",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "tbd_return_items",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "return_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "created_by",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "timestamp NULL",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "return_ID",
+        "product_ID"
+      ],
+      "foreign_keys": [],
+      "constraints": []
+    },
+    {
+      "name": "tbd_user_payment_methods",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "primary_key": true,
+          "foreign_key": null,
+          "description": "Identificador primario."
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "tbd_user_payment_methods_ibfk_1",
+            "column": "user_ID",
+            "references_table": "tb_users",
+            "references_column": "ID",
+            "on_delete": "CASCADE ON",
+            "on_update": "CASCADE"
+          },
+          "description": "Referencia a tb_users.ID."
+        },
+        {
+          "name": "payment_method_type_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": {
+            "name": "tbd_user_payment_methods_ibfk_2",
+            "column": "payment_method_type_ID",
+            "references_table": "tbc_payment_methods_types",
+            "references_column": "ID",
+            "on_delete": "CASCADE ON",
+            "on_update": "CASCADE"
+          },
+          "description": "Referencia a tbc_payment_methods_types.ID."
+        },
+        {
+          "name": "provider",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "provider_method_ref",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "label",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_four",
+          "type": "char(4)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "is_default",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "default": "'0'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "ID"
+      ],
+      "foreign_keys": [
+        {
+          "name": "tbd_user_payment_methods_ibfk_1",
+          "column": "user_ID",
+          "references_table": "tb_users",
+          "references_column": "ID",
+          "on_delete": "CASCADE ON",
+          "on_update": "CASCADE"
+        },
+        {
+          "name": "tbd_user_payment_methods_ibfk_2",
+          "column": "payment_method_type_ID",
+          "references_table": "tbc_payment_methods_types",
+          "references_column": "ID",
+          "on_delete": "CASCADE ON",
+          "on_update": "CASCADE"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "name": "tbd_users_wishlist_products",
+      "kind": "operational",
+      "columns": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "fk_user2",
+            "column": "user_ID",
+            "references_table": "tb_users",
+            "references_column": "ID",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "primary_key": true,
+          "foreign_key": {
+            "name": "fk_products3",
+            "column": "product_ID",
+            "references_table": "tb_products",
+            "references_column": "product_id",
+            "on_delete": "NO ACTION",
+            "on_update": "NO ACTION"
+          },
+          "description": "Identificador primario."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "primary_key": false,
+          "foreign_key": null,
+          "description": "Atributo definido por el esquema; consultar nombre y tipo."
+        }
+      ],
+      "primary_key": [
+        "user_ID",
+        "product_ID"
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_products3",
+          "column": "product_ID",
+          "references_table": "tb_products",
+          "references_column": "product_id",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        },
+        {
+          "name": "fk_user2",
+          "column": "user_ID",
+          "references_table": "tb_users",
+          "references_column": "ID",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION"
+        }
+      ],
+      "constraints": []
+    }
+  ],
+  "triggers": [
+    {
+      "name": "trg_buyer_orders_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_buyer_orders",
+      "enabled": true
+    },
+    {
+      "name": "trg_buyer_orders_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_buyer_orders",
+      "enabled": true
+    },
+    {
+      "name": "trg_buyer_orders_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_buyer_orders",
+      "enabled": true
+    },
+    {
+      "name": "trg_carts_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_carts",
+      "enabled": true
+    },
+    {
+      "name": "trg_carts_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_carts",
+      "enabled": true
+    },
+    {
+      "name": "trg_carts_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_carts",
+      "enabled": true
+    },
+    {
+      "name": "trg_categories_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_categories",
+      "enabled": true
+    },
+    {
+      "name": "trg_categories_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_categories",
+      "enabled": true
+    },
+    {
+      "name": "trg_categories_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_categories",
+      "enabled": true
+    },
+    {
+      "name": "trg_order_cancellations_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_order_cancellations",
+      "enabled": true
+    },
+    {
+      "name": "trg_order_cancellations_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_order_cancellations",
+      "enabled": true
+    },
+    {
+      "name": "trg_order_cancellations_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_order_cancellations",
+      "enabled": true
+    },
+    {
+      "name": "trg_payment_methods_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_payment_methods",
+      "enabled": true
+    },
+    {
+      "name": "trg_payment_methods_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_payment_methods",
+      "enabled": true
+    },
+    {
+      "name": "trg_payment_methods_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_payment_methods",
+      "enabled": true
+    },
+    {
+      "name": "trg_payment_transaction_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_payment_transaction",
+      "enabled": true
+    },
+    {
+      "name": "trg_payment_transaction_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_payment_transaction",
+      "enabled": true
+    },
+    {
+      "name": "trg_payment_transaction_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_payment_transaction",
+      "enabled": true
+    },
+    {
+      "name": "trg_payments_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_payments",
+      "enabled": true
+    },
+    {
+      "name": "trg_payments_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_payments",
+      "enabled": true
+    },
+    {
+      "name": "trg_payments_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_payments",
+      "enabled": true
+    },
+    {
+      "name": "trg_people_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_people",
+      "enabled": true
+    },
+    {
+      "name": "trg_people_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_people",
+      "enabled": true
+    },
+    {
+      "name": "trg_people_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_people",
+      "enabled": true
+    },
+    {
+      "name": "trg_product_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_products",
+      "enabled": true
+    },
+    {
+      "name": "trg_product_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_products",
+      "enabled": true
+    },
+    {
+      "name": "trg_product_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_products",
+      "enabled": true
+    },
+    {
+      "name": "trg_refunds_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_refunds",
+      "enabled": true
+    },
+    {
+      "name": "trg_refunds_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_refunds",
+      "enabled": true
+    },
+    {
+      "name": "trg_refunds_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_refunds",
+      "enabled": true
+    },
+    {
+      "name": "trg_returns_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_returns",
+      "enabled": true
+    },
+    {
+      "name": "trg_returns_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_returns",
+      "enabled": true
+    },
+    {
+      "name": "trg_returns_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_returns",
+      "enabled": true
+    },
+    {
+      "name": "trg_shipments_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_shipments",
+      "enabled": true
+    },
+    {
+      "name": "trg_shipments_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_shipments",
+      "enabled": true
+    },
+    {
+      "name": "trg_shipments_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_shipments",
+      "enabled": true
+    },
+    {
+      "name": "trg_user_addresses_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_user_addresses",
+      "enabled": true
+    },
+    {
+      "name": "trg_user_addresses_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_user_addresses",
+      "enabled": true
+    },
+    {
+      "name": "trg_user_addresses_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_user_addresses",
+      "enabled": true
+    },
+    {
+      "name": "trg_user_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tb_users",
+      "enabled": true
+    },
+    {
+      "name": "trg_user_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tb_users",
+      "enabled": true
+    },
+    {
+      "name": "trg_user_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tb_users",
+      "enabled": true
+    },
+    {
+      "name": "trg_payment_methods_types_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbc_payment_methods_types",
+      "enabled": true
+    },
+    {
+      "name": "trg_payment_methods_types_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbc_payment_methods_types",
+      "enabled": true
+    },
+    {
+      "name": "trg_payment_methods_types_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbc_payment_methods_types",
+      "enabled": true
+    },
+    {
+      "name": "trg_address_components_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbd_address_components",
+      "enabled": true
+    },
+    {
+      "name": "trg_address_components_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbd_address_components",
+      "enabled": true
+    },
+    {
+      "name": "trg_address_components_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbd_address_components",
+      "enabled": true
+    },
+    {
+      "name": "trg_cancellation_items_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbd_cancellation_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_cancellation_items_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbd_cancellation_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_cancellation_items_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbd_cancellation_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_carts_items_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbd_carts_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_carts_items_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbd_carts_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_carts_items_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbd_carts_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_order_items_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbd_order_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_order_items_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbd_order_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_order_items_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbd_order_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_products_categories_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbd_products_categories",
+      "enabled": true
+    },
+    {
+      "name": "trg_products_categories_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbd_products_categories",
+      "enabled": true
+    },
+    {
+      "name": "trg_products_categories_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbd_products_categories",
+      "enabled": true
+    },
+    {
+      "name": "trg_providers_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbd_products_users_providers",
+      "enabled": true
+    },
+    {
+      "name": "trg_providers_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbd_products_users_providers",
+      "enabled": true
+    },
+    {
+      "name": "trg_providers_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbd_products_users_providers",
+      "enabled": true
+    },
+    {
+      "name": "trg_return_items_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbd_return_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_return_items_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbd_return_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_return_items_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbd_return_items",
+      "enabled": true
+    },
+    {
+      "name": "trg_user_payment_methods_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbd_user_payment_methods",
+      "enabled": true
+    },
+    {
+      "name": "trg_user_payment_methods_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbd_user_payment_methods",
+      "enabled": true
+    },
+    {
+      "name": "trg_user_payment_methods_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbd_user_payment_methods",
+      "enabled": true
+    },
+    {
+      "name": "trg_wishlist_after_insert",
+      "timing": "AFTER",
+      "event": "INSERT",
+      "table": "tbd_users_wishlist_products",
+      "enabled": true
+    },
+    {
+      "name": "trg_wishlist_after_update",
+      "timing": "AFTER",
+      "event": "UPDATE",
+      "table": "tbd_users_wishlist_products",
+      "enabled": true
+    },
+    {
+      "name": "trg_wishlist_after_delete",
+      "timing": "AFTER",
+      "event": "DELETE",
+      "table": "tbd_users_wishlist_products",
+      "enabled": true
+    }
+  ],
+  "views": [
+    "vw_products_by_category",
+    "vw_trazabilidad_address_components",
+    "vw_trazabilidad_buyer_orders",
+    "vw_trazabilidad_cancellation_items",
+    "vw_trazabilidad_carts",
+    "vw_trazabilidad_carts_items",
+    "vw_trazabilidad_categorias",
+    "vw_trazabilidad_order_cancellations",
+    "vw_trazabilidad_order_items",
+    "vw_trazabilidad_payment_methods",
+    "vw_trazabilidad_payment_methods_types",
+    "vw_trazabilidad_payment_transaction",
+    "vw_trazabilidad_payments",
+    "vw_trazabilidad_people",
+    "vw_trazabilidad_productos",
+    "vw_trazabilidad_productos_categorias",
+    "vw_trazabilidad_products_users_providers",
+    "vw_trazabilidad_refunds",
+    "vw_trazabilidad_return_items",
+    "vw_trazabilidad_returns",
+    "vw_trazabilidad_shipments",
+    "vw_trazabilidad_user_addresses",
+    "vw_trazabilidad_user_payment_methods",
+    "vw_trazabilidad_users_wishlist_products",
+    "vw_trazabilidad_usuarios"
+  ],
+  "functions": [
+    {
+      "name": "fn_age",
+      "parameters": "p_birth_date DATE",
+      "returns": "int"
+    },
+    {
+      "name": "fn_elemento_aleatorio",
+      "parameters": "p_lista TEXT, p_total INT",
+      "returns": "varchar(150) CHARSET utf8mb4"
+    },
+    {
+      "name": "fn_entero_aleatorio",
+      "parameters": "p_min INT, p_max INT",
+      "returns": "int"
+    },
+    {
+      "name": "fn_estatus_probabilistico",
+      "parameters": "p_porcentaje_activo INT",
+      "returns": "bit(1)"
+    },
+    {
+      "name": "fn_generar_fecha_nacimiento",
+      "parameters": "p_edad_min INT, p_edad_max INT",
+      "returns": "date"
+    },
+    {
+      "name": "fn_is_valid_email",
+      "parameters": "p_email VARCHAR(100)",
+      "returns": "tinyint"
+    }
+  ],
+  "procedures": [
+    {
+      "name": "sp_log_inventory_summary",
+      "parameters": "IN p_origin VARCHAR(60"
+    },
+    {
+      "name": "sp_populate_products",
+      "parameters": "IN p_quantity INT, IN p_sku_prefix VARCHAR(10"
+    },
+    {
+      "name": "sp_register_new_user",
+      "parameters": "IN p_email VARCHAR(100"
+    },
+    {
+      "name": "sp_registrar_producto_categoria",
+      "parameters": "IN p_sku VARCHAR(50"
+    },
+    {
+      "name": "sp_restore_product",
+      "parameters": "IN p_product_id INT UNSIGNED"
+    },
+    {
+      "name": "sp_simular_usuarios_masivo",
+      "parameters": "IN p_cantidad INT, -- Obligatorio: cantidad de registros a generar IN p_genero VARCHAR(25"
+    },
+    {
+      "name": "sp_soft_delete_product",
+      "parameters": "IN p_id INT"
+    }
+  ],
+  "events": [
+    {
+      "name": "ev_daily_inventory_summary",
+      "definition": "ON SCHEDULE EVERY 1 DAY STARTS '2026-11-30 23:55:00' ON COMPLETION PRESERVE ENABLE",
+      "comment": "Resumen diario del inventario en la bitacora",
+      "enabled": true
+    },
+    {
+      "name": "ev_deactivate_inactive_users",
+      "definition": "ON SCHEDULE EVERY 1 WEEK STARTS '2026-12-01 02:00:00' ON COMPLETION PRESERVE ENABLE",
+      "comment": "Desactiva cuentas sin inicio de sesion en el ultimo anio",
+      "enabled": true
+    },
+    {
+      "name": "ev_discontinue_stale_products",
+      "definition": "ON SCHEDULE EVERY 1 DAY STARTS '2026-12-01 00:10:00' ON COMPLETION PRESERVE ENABLE",
+      "comment": "Descontinua productos agotados sin movimiento en 30 dias",
+      "enabled": true
+    },
+    {
+      "name": "ev_test_inventory_summary_once",
+      "definition": "ON SCHEDULE AT '2026-11-30 01:15:24' ON COMPLETION PRESERVE DISABLE",
+      "comment": "Evento diferido de prueba: se ejecuta una sola vez",
+      "enabled": false
+    }
+  ],
+  "audit_log": {
+    "name": "tb_logs",
+    "kind": "log",
+    "columns": [
+      {
+        "name": "ID",
+        "type": "int",
+        "nullable": false,
+        "default": null,
+        "auto_increment": true,
+        "primary_key": true,
+        "foreign_key": null,
+        "description": "Identificador primario."
+      },
+      {
+        "name": "table_name",
+        "type": "varchar(80)",
+        "nullable": false,
+        "default": null,
+        "auto_increment": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "description": "Atributo definido por el esquema; consultar nombre y tipo."
+      },
+      {
+        "name": "table_operation",
+        "type": "enum('Create','Read','Update','Delete','Soft Delete')",
+        "nullable": true,
+        "default": "NULL",
+        "auto_increment": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "description": "Atributo definido por el esquema; consultar nombre y tipo."
+      },
+      {
+        "name": "db_user",
+        "type": "varchar(80)",
+        "nullable": false,
+        "default": null,
+        "auto_increment": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "description": "Atributo definido por el esquema; consultar nombre y tipo."
+      },
+      {
+        "name": "operation_date",
+        "type": "datetime",
+        "nullable": false,
+        "default": "CURRENT_TIMESTAMP",
+        "auto_increment": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "description": "Atributo definido por el esquema; consultar nombre y tipo."
+      },
+      {
+        "name": "operation_description",
+        "type": "text",
+        "nullable": false,
+        "default": null,
+        "auto_increment": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "description": "Atributo definido por el esquema; consultar nombre y tipo."
+      },
+      {
+        "name": "operation_status",
+        "type": "bit(1)",
+        "nullable": true,
+        "default": "b'1'",
+        "auto_increment": false,
+        "primary_key": false,
+        "foreign_key": null,
+        "description": "Atributo definido por el esquema; consultar nombre y tipo."
+      }
+    ],
+    "primary_key": [
+      "ID"
+    ],
+    "foreign_keys": [],
+    "constraints": []
+  },
+  "business_rules": [
+    "Los triggers AFTER INSERT/UPDATE/DELETE registran operaciones en tb_logs para tablas operativas.",
+    "Se preservan las restricciones CHECK declaradas por tabla.",
+    "vw_products_by_category resume inventario y evalúa referencia de mínimo de 5 productos."
+  ],
+  "evidence_notes": {
+    "requested_counts": "7,500 usuarios y 7,000 productos son cifras solicitadas; no se calculó el total de filas por ejecución SQL.",
+    "orphan_validation": "El dump declara FK, pero no aporta resultado de una consulta global de huérfanos."
+  },
+  "access_control": {
+    "source": "scripts/remote_users_privileges_creation.sql",
+    "roles": {
+      "superadmin": {
+        "scope": "*.*",
+        "tables": {},
+        "other": [],
+        "globalPrivileges": [
+          "ALL PRIVILEGES"
+        ]
+      },
+      "admin": {
+        "scope": "db_test_7b.*",
+        "tables": {},
+        "other": [],
+        "privileges": [
+          "ALL PRIVILEGES"
+        ]
+      },
+      "support": {
+        "scope": "table-level",
+        "tables": {
+          "tb_users": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tb_people": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tb_user_addresses": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tbd_address_components": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tb_categories": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tb_products": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tbd_products_categories": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tbd_products_users_providers": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tb_carts": [
+            "SELECT"
+          ],
+          "tbd_carts_items": [
+            "SELECT"
+          ],
+          "tbd_users_wishlist_products": [
+            "SELECT"
+          ],
+          "tbc_payment_methods_types": [
+            "SELECT"
+          ],
+          "tb_payment_methods": [
+            "SELECT"
+          ],
+          "tbd_user_payment_methods": [
+            "SELECT"
+          ],
+          "tb_buyer_orders": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tbd_order_items": [
+            "SELECT"
+          ],
+          "tb_payments": [
+            "SELECT"
+          ],
+          "tb_payment_transaction": [
+            "SELECT"
+          ],
+          "tb_shipments": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tb_order_cancellations": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tbd_cancellation_items": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tb_returns": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tbd_return_items": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tb_refunds": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tb_logs": [
+            "SELECT"
+          ],
+          "vw_products_by_category": [
+            "SELECT"
+          ],
+          "vw_trazabilidad_usuarios": [
+            "SELECT"
+          ],
+          "vw_trazabilidad_people": [
+            "SELECT"
+          ],
+          "vw_trazabilidad_productos": [
+            "SELECT"
+          ],
+          "vw_trazabilidad_productos_categorias": [
+            "SELECT"
+          ],
+          "vw_trazabilidad_products_users_providers": [
+            "SELECT"
+          ]
+        },
+        "other": [
+          {
+            "privilege": "EXECUTE",
+            "object": "PROCEDURE sp_register_new_user"
+          }
+        ]
+      },
+      "seller": {
+        "scope": "table-level",
+        "tables": {
+          "tb_categories": [
+            "SELECT"
+          ],
+          "tb_products": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tbd_products_categories": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tbd_products_users_providers": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tb_buyer_orders": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tbd_order_items": [
+            "SELECT"
+          ],
+          "tb_shipments": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tb_order_cancellations": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tbd_cancellation_items": [
+            "SELECT"
+          ],
+          "tb_returns": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tbd_return_items": [
+            "SELECT"
+          ],
+          "tb_refunds": [
+            "SELECT"
+          ],
+          "vw_products_by_category": [
+            "SELECT"
+          ],
+          "vw_trazabilidad_productos": [
+            "SELECT"
+          ]
+        },
+        "other": [
+          {
+            "privilege": "EXECUTE",
+            "object": "PROCEDURE sp_populate_products"
+          },
+          {
+            "privilege": "EXECUTE",
+            "object": "PROCEDURE sp_soft_delete_product"
+          },
+          {
+            "privilege": "EXECUTE",
+            "object": "PROCEDURE sp_restore_product"
+          },
+          {
+            "privilege": "EXECUTE",
+            "object": "PROCEDURE sp_registrar_producto_categoria"
+          }
+        ]
+      },
+      "buyer": {
+        "scope": "table-level",
+        "tables": {
+          "tb_users": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tb_people": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tb_user_addresses": [
+            "SELECT",
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "tbd_address_components": [
+            "SELECT",
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "tb_categories": [
+            "SELECT"
+          ],
+          "tb_products": [
+            "SELECT"
+          ],
+          "tbd_products_categories": [
+            "SELECT"
+          ],
+          "tbd_products_users_providers": [
+            "SELECT"
+          ],
+          "tb_carts": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tbd_carts_items": [
+            "SELECT",
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "tbd_users_wishlist_products": [
+            "SELECT",
+            "INSERT",
+            "DELETE"
+          ],
+          "tbc_payment_methods_types": [
+            "SELECT"
+          ],
+          "tb_payment_methods": [
+            "SELECT"
+          ],
+          "tbd_user_payment_methods": [
+            "SELECT",
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "tb_buyer_orders": [
+            "SELECT",
+            "INSERT"
+          ],
+          "tbd_order_items": [
+            "SELECT",
+            "INSERT"
+          ],
+          "tb_payments": [
+            "SELECT",
+            "INSERT"
+          ],
+          "tb_payment_transaction": [
+            "SELECT"
+          ],
+          "tb_shipments": [
+            "SELECT"
+          ],
+          "tb_order_cancellations": [
+            "SELECT",
+            "INSERT"
+          ],
+          "tbd_cancellation_items": [
+            "SELECT",
+            "INSERT"
+          ],
+          "tb_returns": [
+            "SELECT",
+            "INSERT"
+          ],
+          "tbd_return_items": [
+            "SELECT",
+            "INSERT"
+          ],
+          "tb_refunds": [
+            "SELECT"
+          ],
+          "vw_products_by_category": [
+            "SELECT"
+          ]
+        },
+        "other": []
+      },
+      "common_user": {
+        "scope": "table-level",
+        "tables": {
+          "tb_users": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "tb_people": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tb_user_addresses": [
+            "SELECT",
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "tbd_address_components": [
+            "SELECT",
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "tb_categories": [
+            "SELECT"
+          ],
+          "tb_products": [
+            "SELECT"
+          ],
+          "tbd_products_categories": [
+            "SELECT"
+          ],
+          "tbd_products_users_providers": [
+            "SELECT"
+          ],
+          "tb_carts": [
+            "SELECT",
+            "INSERT",
+            "UPDATE"
+          ],
+          "tbd_carts_items": [
+            "SELECT",
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "tbd_users_wishlist_products": [
+            "SELECT",
+            "INSERT",
+            "DELETE"
+          ],
+          "tbc_payment_methods_types": [
+            "SELECT"
+          ],
+          "tb_payment_methods": [
+            "SELECT"
+          ],
+          "vw_products_by_category": [
+            "SELECT"
+          ]
+        },
+        "other": []
+      },
+      "user_not_registered": {
+        "scope": "table-level",
+        "tables": {
+          "tb_categories": [
+            "SELECT"
+          ],
+          "tb_products": [
+            "SELECT"
+          ],
+          "tbd_products_categories": [
+            "SELECT"
+          ],
+          "tbd_products_users_providers": [
+            "SELECT"
+          ],
+          "tb_users": [
+            "INSERT"
+          ],
+          "tb_people": [
+            "INSERT"
+          ],
+          "vw_products_by_category": [
+            "SELECT"
+          ]
+        },
+        "other": [
+          {
+            "privilege": "EXECUTE",
+            "object": "PROCEDURE sp_register_new_user"
+          }
+        ]
+      }
+    },
+    "remote_accounts": [
+      {
+        "account": "vanessa.vergara@%",
+        "role": "superadmin"
+      },
+      {
+        "account": "marco.ramirez@%",
+        "role": "admin"
+      },
+      {
+        "account": "mario.banda@%",
+        "role": "support"
+      },
+      {
+        "account": "alfonso.garcia@%",
+        "role": "seller"
+      },
+      {
+        "account": "pablo.martinez@%",
+        "role": "seller"
+      },
+      {
+        "account": "harold.peralta@%",
+        "role": "seller"
+      },
+      {
+        "account": "buyer.demo@%",
+        "role": "buyer"
+      },
+      {
+        "account": "common.demo@%",
+        "role": "common_user"
+      },
+      {
+        "account": "guest.demo@%",
+        "role": "user_not_registered"
+      }
+    ],
+    "default_roles": [
+      {
+        "account": "vanessa.vergara@%",
+        "default_role": "superadmin"
+      },
+      {
+        "account": "marco.ramirez@%",
+        "default_role": "admin"
+      },
+      {
+        "account": "mario.banda@%",
+        "default_role": "support"
+      },
+      {
+        "account": "alfonso.garcia@%",
+        "default_role": "seller"
+      },
+      {
+        "account": "pablo.martinez@%",
+        "default_role": "seller"
+      },
+      {
+        "account": "harold.peralta@%",
+        "default_role": "seller"
+      },
+      {
+        "account": "buyer.demo@%",
+        "default_role": "buyer"
+      },
+      {
+        "account": "common.demo@%",
+        "default_role": "common_user"
+      },
+      {
+        "account": "guest.demo@%",
+        "default_role": "user_not_registered"
+      }
+    ],
+    "notes": [
+      "Las cuentas se crean con host % y contraseñas provenientes de variables externas; no se documentan contraseñas.",
+      "superadmin recibe privilegios globales con GRANT OPTION; admin recibe ALL PRIVILEGES en db_test_7b.*.",
+      "Los demás permisos se enumeran por tabla y EXECUTE por procedimiento conforme a las sentencias GRANT."
+    ]
+  },
+  "verification": {
+    "source": "queries/resultados_verificacion_011226.txt",
+    "executed_at": "2026-12-01",
+    "executing_account": "vanessa.vergara",
+    "active_role": "superadmin",
+    "results": {
+      "simulated_users": {
+        "total": 7500,
+        "scenarios": [
+          {
+            "name": "Test 1",
+            "users": 500
+          },
+          {
+            "name": "Test 2",
+            "users": 2000
+          },
+          {
+            "name": "Test 3",
+            "users": 5000
+          }
+        ],
+        "evidence": "Salida de consultas_verificacion.sql: 7,500 filas procesadas; 0 duplicados; 0 warnings; validaciones de criterios de Test 1 y Test 2 en cero."
+      },
+      "simulated_users_status": {
+        "population": 5000,
+        "active": 3941,
+        "active_percent": 78.82,
+        "inactive": 1059,
+        "inactive_percent": 21.18
+      },
+      "seller_products": {
+        "total": 7000,
+        "minimum_check": "Cumple",
+        "sellers": [
+          {
+            "account": "alfonso.garcia",
+            "products": 5000,
+            "active": 4230,
+            "discontinued": 770
+          },
+          {
+            "account": "pablo.martinez",
+            "products": 2000,
+            "active": 1718,
+            "discontinued": 282
+          }
+        ]
+      },
+      "seller_product_categories": {
+        "categories_returned": 100,
+        "all_minimum_rule": "Cumple",
+        "below_minimum_query": "Empty set"
+      },
+      "products_overall_status": {
+        "available": 10099,
+        "discontinued": 1621,
+        "out_of_stock": 289
+      },
+      "traceability": {
+        "rows": 19,
+        "account_role_user_counts": [
+          {
+            "account": "root@localhost",
+            "role": "Sin rol",
+            "users": 3
+          },
+          {
+            "account": "victor.barrios@PC-03",
+            "role": "Sin rol",
+            "users": 3
+          },
+          {
+            "account": "mario.banda@Vanne",
+            "role": "support",
+            "users": 1
+          },
+          {
+            "account": "vanessa.vergara@Vanne",
+            "role": "superadmin",
+            "users": 7502
+          }
+        ],
+        "person_counts": [
+          {
+            "account": "vanessa.vergara@Vanne",
+            "role": "superadmin",
+            "people": 7500
+          }
+        ],
+        "seller_product_rows": [
+          {
+            "account": "alfonso.garcia@Vanne",
+            "role": "seller",
+            "products": 10001
+          },
+          {
+            "account": "pablo.martinez@Vanne",
+            "role": "seller",
+            "products": 2001
+          },
+          {
+            "account": "pablo.martinez@172.16.0.68",
+            "role": "seller",
+            "products": 4
+          },
+          {
+            "account": "vanessa.vergara@172.16.0.68",
+            "role": "superadmin",
+            "products": 3
+          }
+        ]
+      },
+      "integrity_checks": [
+        {
+          "check": "Personas sin usuario",
+          "orphans": 0
+        },
+        {
+          "check": "Usuarios simulados sin persona",
+          "orphans": 0
+        },
+        {
+          "check": "Productos de vendedores sin categoria",
+          "orphans": 0
+        },
+        {
+          "check": "Relaciones con categoria inexistente",
+          "orphans": 0
+        },
+        {
+          "check": "Relaciones con producto inexistente",
+          "orphans": 0
+        },
+        {
+          "check": "Subcategorias con padre inexistente",
+          "orphans": 0
+        },
+        {
+          "check": "Correos duplicados",
+          "records": 0
+        },
+        {
+          "check": "SKU duplicados",
+          "records": 0
+        },
+        {
+          "check": "Correos con formato invalido",
+          "records": 0
+        },
+        {
+          "check": "Productos sin categoria",
+          "orphans": 0
+        }
+      ]
+    }
+  }
+}

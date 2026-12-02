@@ -1,0 +1,376 @@
+mysql> source C:/Practica_BDN/Practicas_BDN_240270/Practica03/queries/consultas_verificacion.sql
+Database changed
++--------+----------+--------+----------------+-----------+---------+
+| tablas | triggers | vistas | procedimientos | funciones | eventos |
++--------+----------+--------+----------------+-----------+---------+
+|     25 |       72 |     25 |              7 |         6 |       4 |
++--------+----------+--------+----------------+-----------+---------+
+1 row in set (0.10 sec)
+
++------------------------------+----------+------------------------------------------+
+| tabla                        | triggers | eventos                                  |
++------------------------------+----------+------------------------------------------+
+| tb_buyer_orders              |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_carts                     |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_categories                |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_order_cancellations       |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_payment_methods           |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_payment_transaction       |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_payments                  |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_people                    |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_products                  |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_refunds                   |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_returns                   |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_shipments                 |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_user_addresses            |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tb_users                     |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbc_payment_methods_types    |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbd_address_components       |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbd_cancellation_items       |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbd_carts_items              |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbd_order_items              |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbd_products_categories      |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbd_products_users_providers |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbd_return_items             |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbd_user_payment_methods     |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
+| tbd_users_wishlist_products  |        3 | AFTER INSERT, AFTER UPDATE, AFTER DELETE |
++------------------------------+----------+------------------------------------------+
+24 rows in set (0.01 sec)
+
++------------------------------+-----------+
+| tabla                        | registros |
++------------------------------+-----------+
+| tb_users                     |      7509 |
+| tb_people                    |      7500 |
+| tb_products                  |     12009 |
+| tb_categories                |       100 |
+| tbd_products_categories      |     12009 |
+| tbd_products_users_providers |      7000 |
+| tb_logs                      |     46034 |
++------------------------------+-----------+
+7 rows in set (0.18 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 7500 rows affected (0.57 sec)
+Records: 7500  Duplicates: 0  Warnings: 0
+
++-----------+----------+---------+-------+------------------+----------+----------+
+| escenario | usuarios | hombres | de_us | paises_distintos | edad_min | edad_max |
++-----------+----------+---------+-------+------------------+----------+----------+
+| Test 1    |      500 |     500 |   500 |                1 |       18 |       65 |
+| Test 2    |     2000 |     740 |   185 |               10 |       19 |       35 |
+| Test 3    |     5000 |    1985 |   496 |               10 |       18 |       65 |
+| NULL      |     7500 |    3225 |  1181 |               10 |       18 |       65 |
++-----------+----------+---------+-------+------------------+----------+----------+
+4 rows in set (0.89 sec)
+
++-------------------------+
+| test1_no_hombre_o_no_us |
++-------------------------+
+|                       0 |
++-------------------------+
+1 row in set (0.01 sec)
+
++------------------------+
+| test2_fuera_de_19_a_35 |
++------------------------+
+|                      0 |
++------------------------+
+1 row in set (0.06 sec)
+
++--------------+----------+
+| country_code | usuarios |
++--------------+----------+
+| ES           |      227 |
+| PE           |      207 |
+| AR           |      206 |
+| MX           |      202 |
+| CA           |      200 |
+| BR           |      197 |
+| CL           |      195 |
+| CO           |      193 |
+| DE           |      188 |
+| US           |      185 |
++--------------+----------+
+10 rows in set (0.02 sec)
+
++-----------------+----------+------------+
+| estado          | usuarios | porcentaje |
++-----------------+----------+------------+
+| Inactiva (b'0') |     1059 |      21.18 |
+| Activa (b'1')   |     3941 |      78.82 |
++-----------------+----------+------------+
+2 rows in set (0.02 sec)
+
++------------------------------+
+| status_distinto_users_people |
++------------------------------+
+|                            0 |
++------------------------------+
+1 row in set (0.03 sec)
+
++----------------+-----------+---------+----------------+
+| vendedor       | productos | activos | descontinuados |
++----------------+-----------+---------+----------------+
+| alfonso.garcia |      5000 |    4230 |            770 |
+| pablo.martinez |      2000 |    1718 |            282 |
+| NULL           |      7000 |    5948 |           1052 |
++----------------+-----------+---------+----------------+
+3 rows in set (0.06 sec)
+
++----------------------------+-------------+
+| total_productos_vendedores | minimo_7000 |
++----------------------------+-------------+
+|                       7000 | Cumple      |
++----------------------------+-------------+
+1 row in set (0.01 sec)
+
+Empty set (0.18 sec)
+
++-------------+----------------------------+----------------------------+--------------+-----------------+----------------+-----------+--------------+--------------+--------------+
+| category_id | main_category              | subcategory                | level        | category_status | total_products | available | out_of_stock | discontinued | minimum_rule |
++-------------+----------------------------+----------------------------+--------------+-----------------+----------------+-----------+--------------+--------------+--------------+
+|          11 | Alimentos y Bebidas        | (Categoria principal)      | Categoria    | Activa          |             70 |        58 |            2 |           10 | Cumple       |
+|          70 | Alimentos y Bebidas        | Aceites y Condimentos      | Subcategoria | Activa          |            129 |       107 |            3 |           19 | Cumple       |
+|          68 | Alimentos y Bebidas        | Café y Té                  | Subcategoria | Activa          |            129 |       105 |            5 |           19 | Cumple       |
+|          67 | Alimentos y Bebidas        | Snacks y Dulces            | Subcategoria | Activa          |            129 |       110 |            4 |           15 | Cumple       |
+|          69 | Alimentos y Bebidas        | Vinos y Licores            | Subcategoria | Activa          |            129 |       111 |            4 |           14 | Cumple       |
+|          91 | Audio y Audífonos          | Audífonos Inalámbricos     | Subcategoria | Activa          |            129 |       108 |            3 |           18 | Cumple       |
+|           8 | Automotriz                 | (Categoria principal)      | Categoria    | Activa          |             70 |        61 |            3 |            6 | Cumple       |
+|          57 | Automotriz                 | Accesorios Interiores      | Subcategoria | Activa          |            129 |       107 |            5 |           17 | Cumple       |
+|          58 | Automotriz                 | Iluminación Automotriz     | Subcategoria | Activa          |            129 |       109 |            1 |           19 | Cumple       |
+|          59 | Automotriz                 | Limpieza y Cuidado         | Subcategoria | Activa          |            129 |       112 |            4 |           13 | Cumple       |
+|          60 | Automotriz                 | Llantas y Rines            | Subcategoria | Activa          |            129 |       112 |            2 |           15 | Cumple       |
+|          13 | Bebés y Maternidad         | (Categoria principal)      | Categoria    | Activa          |             70 |        56 |            4 |           10 | Cumple       |
+|          76 | Bebés y Maternidad         | Alimentación del Bebé      | Subcategoria | Activa          |            129 |       106 |            3 |           20 | Cumple       |
+|          77 | Bebés y Maternidad         | Coches y Sillas de Auto    | Subcategoria | Activa          |            129 |       110 |            5 |           14 | Cumple       |
+|          75 | Bebés y Maternidad         | Pañales y Toallitas        | Subcategoria | Activa          |            129 |       108 |            4 |           17 | Cumple       |
+|          78 | Bebés y Maternidad         | Ropa de Bebé               | Subcategoria | Activa          |            129 |       109 |            3 |           17 | Cumple       |
+|           5 | Belleza y Cuidado Personal | (Categoria principal)      | Categoria    | Activa          |             70 |        56 |            2 |           12 | Cumple       |
+|          43 | Belleza y Cuidado Personal | Cuidado de la Piel         | Subcategoria | Activa          |            129 |       107 |            3 |           19 | Cumple       |
+|          45 | Belleza y Cuidado Personal | Cuidado del Cabello        | Subcategoria | Activa          |            129 |       110 |            0 |           19 | Cumple       |
+|          47 | Belleza y Cuidado Personal | Higiene Personal           | Subcategoria | Activa          |            129 |       107 |            5 |           17 | Cumple       |
+|          44 | Belleza y Cuidado Personal | Maquillaje                 | Subcategoria | Activa          |            129 |       110 |            4 |           15 | Cumple       |
+|          46 | Belleza y Cuidado Personal | Perfumes y Fragancias      | Subcategoria | Activa          |            129 |       107 |            2 |           20 | Cumple       |
+|          95 | Calzado Deportivo          | Tenis de Running           | Subcategoria | Activa          |            128 |       108 |            3 |           17 | Cumple       |
+|          99 | Cuidado del Cabello        | Bicicletas de Montaña      | Subcategoria | Activa          |            128 |       103 |            7 |           18 | Cumple       |
+|           4 | Deportes y Aire Libre      | (Categoria principal)      | Categoria    | Activa          |             70 |        59 |            1 |           10 | Cumple       |
+|          39 | Deportes y Aire Libre      | Camping y Senderismo       | Subcategoria | Activa          |            129 |       113 |            3 |           13 | Cumple       |
+|          38 | Deportes y Aire Libre      | Ciclismo                   | Subcategoria | Activa          |            129 |       104 |            4 |           21 | Cumple       |
+|          42 | Deportes y Aire Libre      | Deportes de Raqueta        | Subcategoria | Activa          |            129 |       102 |            3 |           24 | Cumple       |
+|          37 | Deportes y Aire Libre      | Fitness y Gimnasio         | Subcategoria | Activa          |            129 |       113 |            3 |           13 | Cumple       |
+|          40 | Deportes y Aire Libre      | Fútbol                     | Subcategoria | Activa          |            129 |       110 |            2 |           17 | Cumple       |
+|          41 | Deportes y Aire Libre      | Natación                   | Subcategoria | Activa          |            129 |       112 |            5 |           12 | Cumple       |
+|          97 | Electrodomésticos          | Cafeteras Eléctricas       | Subcategoria | Activa          |            128 |       108 |            2 |           18 | Cumple       |
+|          96 | Electrodomésticos          | Freidoras de Aire          | Subcategoria | Activa          |            128 |       110 |            2 |           16 | Cumple       |
+|           1 | Electrónica                | (Categoria principal)      | Categoria    | Activa          |             70 |        59 |            2 |            9 | Cumple       |
+|          21 | Electrónica                | Accesorios de Computación  | Subcategoria | Activa          |            129 |       111 |            3 |           15 | Cumple       |
+|          19 | Electrónica                | Audio y Audífonos          | Subcategoria | Activa          |            129 |       113 |            3 |           13 | Cumple       |
+|          20 | Electrónica                | Cámaras Fotográficas       | Subcategoria | Activa          |            129 |       113 |            1 |           15 | Cumple       |
+|          17 | Electrónica                | Laptops                    | Subcategoria | Activa          |            129 |       110 |            3 |           16 | Cumple       |
+|          22 | Electrónica                | Relojes Inteligentes       | Subcategoria | Activa          |            129 |       111 |            2 |           16 | Cumple       |
+|          16 | Electrónica                | Smartphones                | Subcategoria | Activa          |            129 |       111 |            3 |           15 | Cumple       |
+|          18 | Electrónica                | Televisores                | Subcategoria | Activa          |            129 |       107 |            3 |           19 | Cumple       |
+|         100 | Figuras de Acción          | Cremas Anti-Edad           | Subcategoria | Activa          |            128 |       114 |            3 |           11 | Cumple       |
+|           9 | Herramientas e Industria   | (Categoria principal)      | Categoria    | Activa          |             70 |        57 |            2 |           11 | Cumple       |
+|          62 | Herramientas e Industria   | Herramientas Eléctricas    | Subcategoria | Activa          |            129 |       110 |            3 |           16 | Cumple       |
+|          61 | Herramientas e Industria   | Herramientas Manuales      | Subcategoria | Activa          |            129 |       110 |            2 |           17 | Cumple       |
+|          63 | Herramientas e Industria   | Seguridad Industrial       | Subcategoria | Activa          |            129 |       111 |            2 |           16 | Cumple       |
+|           3 | Hogar y Cocina             | (Categoria principal)      | Categoria    | Activa          |             70 |        55 |            1 |           14 | Cumple       |
+|          34 | Hogar y Cocina             | Decoración                 | Subcategoria | Activa          |            129 |       110 |            2 |           17 | Cumple       |
+|          30 | Hogar y Cocina             | Electrodomésticos          | Subcategoria | Activa          |            129 |       107 |            4 |           18 | Cumple       |
+|          35 | Hogar y Cocina             | Iluminación                | Subcategoria | Activa          |            129 |       109 |            1 |           19 | Cumple       |
+|          32 | Hogar y Cocina             | Muebles de Dormitorio      | Subcategoria | Activa          |            129 |       108 |            2 |           19 | Cumple       |
+|          31 | Hogar y Cocina             | Muebles de Sala            | Subcategoria | Activa          |            129 |       102 |            7 |           20 | Cumple       |
+|          36 | Hogar y Cocina             | Organización del Hogar     | Subcategoria | Activa          |            129 |       113 |            0 |           16 | Cumple       |
+|          33 | Hogar y Cocina             | Utensilios de Cocina       | Subcategoria | Activa          |            129 |       107 |            3 |           19 | Cumple       |
+|          15 | Jardín y Exteriores        | (Categoria principal)      | Categoria    | Activa          |             70 |        50 |            1 |           19 | Cumple       |
+|          83 | Jardín y Exteriores        | Muebles de Jardín          | Subcategoria | Activa          |            129 |       109 |            6 |           14 | Cumple       |
+|          82 | Jardín y Exteriores        | Plantas y Semillas         | Subcategoria | Activa          |            129 |       116 |            2 |           11 | Cumple       |
+|          84 | Jardín y Exteriores        | Riego y Mangueras          | Subcategoria | Activa          |            129 |       109 |            2 |           18 | Cumple       |
+|           6 | Juguetes y Juegos          | (Categoria principal)      | Categoria    | Activa          |             70 |        62 |            0 |            8 | Cumple       |
+|          52 | Juguetes y Juegos          | Construcción y Bloques     | Subcategoria | Activa          |            129 |       111 |            5 |           13 | Cumple       |
+|          50 | Juguetes y Juegos          | Figuras de Acción          | Subcategoria | Activa          |            129 |       115 |            2 |           12 | Cumple       |
+|          48 | Juguetes y Juegos          | Juegos de Mesa             | Subcategoria | Activa          |            129 |       111 |            4 |           14 | Cumple       |
+|          49 | Juguetes y Juegos          | Juguetes Educativos        | Subcategoria | Activa          |            129 |        99 |            5 |           25 | Cumple       |
+|          51 | Juguetes y Juegos          | Muñecas y Peluches         | Subcategoria | Activa          |            129 |       112 |            2 |           15 | Cumple       |
+|          88 | Laptops                    | Laptops Gamer              | Subcategoria | Activa          |            129 |       117 |            3 |            9 | Cumple       |
+|          89 | Laptops                    | Laptops Ultrabooks         | Subcategoria | Activa          |            129 |       111 |            3 |           15 | Cumple       |
+|           7 | Libros y Papelería         | (Categoria principal)      | Categoria    | Activa          |             70 |        54 |            2 |           14 | Cumple       |
+|          56 | Libros y Papelería         | Arte y Manualidades        | Subcategoria | Activa          |            129 |       103 |            5 |           21 | Cumple       |
+|          54 | Libros y Papelería         | Desarrollo Personal        | Subcategoria | Activa          |            129 |       107 |            2 |           20 | Cumple       |
+|          53 | Libros y Papelería         | Ficción y Novelas          | Subcategoria | Activa          |            129 |       107 |            3 |           19 | Cumple       |
+|          55 | Libros y Papelería         | Papelería de Oficina       | Subcategoria | Activa          |            129 |       109 |            2 |           18 | Cumple       |
+|          98 | Maquillaje                 | Mancuernas y Pesas         | Subcategoria | Activa          |            128 |       112 |            1 |           15 | Cumple       |
+|          12 | Mascotas                   | (Categoria principal)      | Categoria    | Activa          |             70 |        54 |            2 |           14 | Cumple       |
+|          72 | Mascotas                   | Alimento para Gatos        | Subcategoria | Activa          |            129 |       107 |            5 |           17 | Cumple       |
+|          71 | Mascotas                   | Alimento para Perros       | Subcategoria | Activa          |            129 |       104 |            6 |           19 | Cumple       |
+|          74 | Mascotas                   | Higiene de Mascotas        | Subcategoria | Activa          |            129 |       103 |            4 |           22 | Cumple       |
+|          73 | Mascotas                   | Juguetes para Mascotas     | Subcategoria | Activa          |            129 |       114 |            4 |           11 | Cumple       |
+|          92 | Ropa para Hombre           | Camisas Formales           | Subcategoria | Activa          |            129 |       103 |            2 |           24 | Cumple       |
+|          93 | Ropa para Hombre           | Pantalones Jeans Hombre    | Subcategoria | Activa          |            129 |       115 |            0 |           14 | Cumple       |
+|          94 | Ropa para Mujer            | Vestidos de Noche          | Subcategoria | Activa          |            129 |        98 |            6 |           25 | Cumple       |
+|           2 | Ropa y Moda                | (Categoria principal)      | Categoria    | Activa          |             70 |        61 |            1 |            8 | Cumple       |
+|          27 | Ropa y Moda                | Accesorios de Moda         | Subcategoria | Activa          |            129 |       103 |            7 |           19 | Cumple       |
+|          28 | Ropa y Moda                | Bolsos y Mochilas          | Subcategoria | Activa          |            129 |       110 |            3 |           16 | Cumple       |
+|          26 | Ropa y Moda                | Calzado Casual             | Subcategoria | Activa          |            129 |       108 |            1 |           20 | Cumple       |
+|          25 | Ropa y Moda                | Calzado Deportivo          | Subcategoria | Activa          |            129 |       108 |            3 |           18 | Cumple       |
+|          29 | Ropa y Moda                | Joyería y Relojes          | Subcategoria | Activa          |            129 |       103 |            1 |           25 | Cumple       |
+|          23 | Ropa y Moda                | Ropa para Hombre           | Subcategoria | Activa          |            129 |       106 |            2 |           21 | Cumple       |
+|          24 | Ropa y Moda                | Ropa para Mujer            | Subcategoria | Activa          |            129 |       110 |            3 |           16 | Cumple       |
+|          10 | Salud y Bienestar          | (Categoria principal)      | Categoria    | Activa          |             70 |        58 |            0 |           12 | Cumple       |
+|          66 | Salud y Bienestar          | Cuidado Ortopédico         | Subcategoria | Activa          |            129 |       111 |            2 |           16 | Cumple       |
+|          65 | Salud y Bienestar          | Equipos de Medición        | Subcategoria | Activa          |            129 |       101 |            5 |           23 | Cumple       |
+|          64 | Salud y Bienestar          | Suplementos Alimenticios   | Subcategoria | Activa          |            129 |       106 |            3 |           20 | Cumple       |
+|          86 | Smartphones                | Cargadores y Cables        | Subcategoria | Activa          |            129 |       110 |            2 |           17 | Cumple       |
+|          85 | Smartphones                | Fundas para Smartphone     | Subcategoria | Activa          |            129 |       109 |            5 |           15 | Cumple       |
+|          87 | Smartphones                | Micas de Cristal Templado  | Subcategoria | Activa          |            129 |       111 |            3 |           15 | Cumple       |
+|          90 | Televisores                | Televisores 4K             | Subcategoria | Activa          |            129 |       106 |            4 |           19 | Cumple       |
+|          14 | Videojuegos                | (Categoria principal)      | Categoria    | Activa          |             70 |        52 |            2 |           16 | Cumple       |
+|          81 | Videojuegos                | Accesorios Gaming          | Subcategoria | Activa          |            129 |       113 |            2 |           14 | Cumple       |
+|          79 | Videojuegos                | Consolas de Videojuegos    | Subcategoria | Activa          |            129 |       115 |            0 |           14 | Cumple       |
+|          80 | Videojuegos                | Juegos para Consola        | Subcategoria | Activa          |            129 |       110 |            3 |           16 | Cumple       |
++-------------+----------------------------+----------------------------+--------------+-----------------+----------------+-----------+--------------+--------------+--------------+
+100 rows in set (0.14 sec)
+
++---------------+-----------+
+| estado        | productos |
++---------------+-----------+
+| Disponible    |     10099 |
+| Descontinuado |      1621 |
+| Agotado       |       289 |
++---------------+-----------+
+3 rows in set (0.02 sec)
+
++----------------------------+
+| descontinuados_segun_vista |
++----------------------------+
+|                       1621 |
++----------------------------+
+1 row in set (0.12 sec)
+
++------------+----------+----------------------------------+---------------+--------+
+| product_id | SKU      | name                             | current_stock | status |
++------------+----------+----------------------------------+---------------+--------+
+|         18 | VV-00016 | Webcam Steren HD 720p            |            22 |      0 |
+|         25 | VV-00023 | Audífonos HP con cable           |            85 |      0 |
+|         34 | VV-00032 | Mouse ASUS Bluetooth             |           183 |      0 |
+|         41 | VV-00039 | Cargador Anker USB-C 65W         |           230 |      0 |
+|         45 | VV-00043 | Memoria USB Logitech 256GB       |            79 |      0 |
+|         50 | VV-00048 | Laptop JBL 15.6 pulgadas Ryzen 5 |            78 |      0 |
+|         63 | VV-00061 | Tableta HP 10 pulgadas 64GB      |           214 |      0 |
+|         71 | VV-00069 | Disco SSD Acer 1TB               |            68 |      0 |
+|        101 | VV-00099 | Cargador Kingston inalámbrico    |           112 |      0 |
+|        109 | VV-00107 | Tableta Redragon 8 pulgadas 32GB |            83 |      0 |
++------------+----------+----------------------------------+---------------+--------+
+10 rows in set (0.00 sec)
+
++-----------------------------+------------------------------+-----------------+-------------+---------------------+---------------------+
+| db_user                     | table_name                   | table_operation | operaciones | primera             | ultima              |
++-----------------------------+------------------------------+-----------------+-------------+---------------------+---------------------+
+| alfonso.garcia@Vanne        | tb_products                  | Create          |       10001 | 2026-10-05 23:44:57 | 2026-12-01 21:10:18 |
+| alfonso.garcia@Vanne        | tb_products                  | Update          |           3 | 2026-10-05 23:44:57 | 2026-10-06 00:24:45 |
+| alfonso.garcia@Vanne        | tb_products                  | Soft Delete     |           1 | 2026-10-06 07:19:11 | 2026-10-06 07:19:11 |
+| alfonso.garcia@Vanne        | tbd_products_categories      | Create          |        5000 | 2026-12-01 21:10:12 | 2026-12-01 21:10:18 |
+| alfonso.garcia@Vanne        | tbd_products_users_providers | Create          |        5000 | 2026-12-01 21:10:12 | 2026-12-01 21:10:18 |
+| event_scheduler@localhost   | tb_products                  | Read            |           1 | 2026-11-30 01:15:24 | 2026-11-30 01:15:24 |
+| mario.banda@Vanne           | tb_products                  | Update          |           1 | 2026-10-05 23:49:15 | 2026-10-05 23:49:15 |
+| mario.banda@Vanne           | tb_users                     | Create          |           1 | 2026-10-05 23:49:15 | 2026-10-05 23:49:15 |
+| pablo.martinez@172.16.0.68  | tb_products                  | Create          |           4 | 2026-10-06 12:45:57 | 2026-10-06 12:45:57 |
+| pablo.martinez@Vanne        | tb_products                  | Create          |        2001 | 2026-10-05 23:48:22 | 2026-12-01 21:12:19 |
+| pablo.martinez@Vanne        | tbd_products_categories      | Create          |        2000 | 2026-12-01 21:12:16 | 2026-12-01 21:12:19 |
+| pablo.martinez@Vanne        | tbd_products_users_providers | Create          |        2000 | 2026-12-01 21:12:16 | 2026-12-01 21:12:19 |
+| root@localhost              | tb_products                  | Update          |           1 | 2026-10-06 00:22:51 | 2026-10-06 00:22:51 |
+| root@localhost              | tb_users                     | Create          |           3 | 2026-09-10 10:46:01 | 2026-09-10 10:48:12 |
+| root@localhost              | tbd_products_categories      | Create          |        5009 | 2026-11-14 11:37:27 | 2026-11-14 11:37:27 |
+| vanessa.vergara@172.16.0.68 | tb_products                  | Create          |           3 | 2026-10-06 12:49:47 | 2026-10-06 12:49:47 |
+| vanessa.vergara@Vanne       | tb_people                    | Create          |        7500 | 2026-12-01 21:00:06 | 2026-12-01 21:00:13 |
+| vanessa.vergara@Vanne       | tb_users                     | Create          |        7502 | 2026-12-01 21:00:06 | 2026-12-01 21:08:03 |
+| victor.barrios@PC-03        | tb_users                     | Create          |           3 | 2026-09-10 12:03:56 | 2026-09-10 12:17:10 |
++-----------------------------+------------------------------+-----------------+-------------+---------------------+---------------------+
+19 rows in set (0.15 sec)
+
++-----------------------+------------+----------+
+| inserted_by           | roles      | usuarios |
++-----------------------+------------+----------+
+| root@localhost        | Sin rol    |        3 |
+| victor.barrios@PC-03  | Sin rol    |        3 |
+| mario.banda@Vanne     | support    |        1 |
+| vanessa.vergara@Vanne | superadmin |     7502 |
++-----------------------+------------+----------+
+4 rows in set (0.40 sec)
+
++-----------------------+------------+----------+
+| inserted_by           | roles      | personas |
++-----------------------+------------+----------+
+| vanessa.vergara@Vanne | superadmin |     7500 |
++-----------------------+------------+----------+
+1 row in set (0.38 sec)
+
++-----------------------------+------------+-----------+
+| inserted_by                 | roles      | productos |
++-----------------------------+------------+-----------+
+| alfonso.garcia@Vanne        | seller     |     10001 |
+| pablo.martinez@Vanne        | seller     |      2001 |
+| pablo.martinez@172.16.0.68  | seller     |         4 |
+| vanessa.vergara@172.16.0.68 | superadmin |         3 |
++-----------------------------+------------+-----------+
+4 rows in set (0.82 sec)
+
++----------------------+---------+-------------------------------+
+| inserted_by          | roles   | relaciones_producto_categoria |
++----------------------+---------+-------------------------------+
+| root@localhost       | Sin rol |                          5009 |
+| alfonso.garcia@Vanne | seller  |                          5000 |
+| pablo.martinez@Vanne | seller  |                          2000 |
++----------------------+---------+-------------------------------+
+3 rows in set (0.51 sec)
+
++----------------------+--------+------------------------------+
+| inserted_by          | roles  | relaciones_producto_vendedor |
++----------------------+--------+------------------------------+
+| alfonso.garcia@Vanne | seller |                         5000 |
+| pablo.martinez@Vanne | seller |                         2000 |
++----------------------+--------+------------------------------+
+2 rows in set (0.54 sec)
+
++---------------------------------------+-----------+
+| validacion                            | registros |
++---------------------------------------+-----------+
+| Personas sin usuario                  |         0 |
+| Usuarios simulados sin persona        |         0 |
+| Productos de vendedores sin categoria |         0 |
+| Relaciones con categoria inexistente  |         0 |
+| Relaciones con producto inexistente   |         0 |
+| Subcategorias con padre inexistente   |         0 |
+| Correos duplicados                    |         0 |
+| SKU duplicados                        |         0 |
+| Correos con formato invalido          |         0 |
++---------------------------------------+-----------+
+9 rows in set (1.63 sec)
+
++-------------------------+
+| productos_sin_categoria |
++-------------------------+
+|                       0 |
++-------------------------+
+1 row in set (0.06 sec)
+
++-----------------------+------------------+
+| cuenta                | rol_activo       |
++-----------------------+------------------+
+| vanessa.vergara@Vanne | `superadmin`@`%` |
++-----------------------+------------------+
+1 row in set (0.00 sec)
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Grants for vanessa.vergara@%                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, SHUTDOWN, PROCESS, FILE, REFERENCES, INDEX, ALTER, SHOW DATABASES, SUPER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, REPLICATION SLAVE, REPLICATION CLIENT, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, CREATE TABLESPACE, CREATE ROLE, DROP ROLE ON *.* TO `vanessa.vergara`@`%` WITH GRANT OPTION                                                                                                                                                                                                                                                                                                                                                                                     |
+| GRANT APPLICATION_PASSWORD_ADMIN,AUDIT_ABORT_EXEMPT,AUDIT_ADMIN,AUTHENTICATION_POLICY_ADMIN,BACKUP_ADMIN,BINLOG_ADMIN,BINLOG_ENCRYPTION_ADMIN,CLONE_ADMIN,CONNECTION_ADMIN,ENCRYPTION_KEY_ADMIN,FIREWALL_EXEMPT,FLUSH_OPTIMIZER_COSTS,FLUSH_STATUS,FLUSH_TABLES,FLUSH_USER_RESOURCES,GROUP_REPLICATION_ADMIN,GROUP_REPLICATION_STREAM,INNODB_REDO_LOG_ARCHIVE,INNODB_REDO_LOG_ENABLE,PASSWORDLESS_USER_ADMIN,PERSIST_RO_VARIABLES_ADMIN,REPLICATION_APPLIER,REPLICATION_SLAVE_ADMIN,RESOURCE_GROUP_ADMIN,RESOURCE_GROUP_USER,ROLE_ADMIN,SENSITIVE_VARIABLES_OBSERVER,SERVICE_CONNECTION_ADMIN,SESSION_VARIABLES_ADMIN,SET_USER_ID,SHOW_ROUTINE,SYSTEM_USER,SYSTEM_VARIABLES_ADMIN,TABLE_ENCRYPTION_ADMIN,TELEMETRY_LOG_ADMIN,XA_RECOVER_ADMIN ON *.* TO `vanessa.vergara`@`%` WITH GRANT OPTION |
+| GRANT `superadmin`@`%` TO `vanessa.vergara`@`%`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+3 rows in set (0.01 sec)
+
+mysql> notee
