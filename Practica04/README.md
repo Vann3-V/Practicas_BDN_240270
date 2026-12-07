@@ -2,7 +2,7 @@
 
 **Alumna:** Vanessa Vergara Domínguez · **Base de datos:** `db_test_7b` · **Servidor:** MySQL 8 local (puerto 40270) · **Cliente:** MySQL Workbench
 
-Este directorio contiene los scripts SQL y las vistas de auditoría que se usaron para simular el ciclo completo de compra en una plataforma de comercio electrónico. La simulación comprueba la integridad referencial entre las tablas del esquema, el control de inventario, los pagos y sus transacciones bancarias, las devoluciones, cancelaciones y reembolsos, y el cambio de privilegios con **Control de Acceso Basado en Roles (RBAC: `user_not_registered` → `buyer`)** desde los usuarios de conexión `AppWeb` / `AppMobile`.
+Este directorio contiene los scripts SQL y las vistas de auditoría que se usaron para simular el ciclo completo de compra en una plataforma de comercio electrónico. La simulación comprueba la integridad referencial entre las tablas del esquema, el control de inventario, los pagos y sus transacciones bancarias, las devoluciones, cancelaciones y reembolsos, y el cambio de privilegios con **Control de Acceso Basado en Roles (RBAC: `user_not_registered` → `buyer`)** desde los usuarios de conexión `AppWeb` / `AppMobile.`.
 
 ---
 
